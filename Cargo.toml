@@ -15,13 +15,13 @@ sqlite=["dep:rusqlite"]
 postgres=["dep:postgres"]
 
 [dependencies]
-fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "8144ad7eb88e73355369874c2d8804a535d7ad74" }
-fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "933b8392ed0484910da5042ee950748f335bf53f" }
-fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "7495033607c19c51827d0789d8ab20b521724bf6" }
+fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "30fabcb2547019050ce87bb88fb2a0e5c5b86843" }
+fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "a602d1ae9855724473ce6608e3fe611f3bc51943" }
+fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f" }
 rusqlite = { version = "0.44", features = ["bundled"], optional = true }
 postgres = { version = "0.19", optional = true }
 
 [dev-dependencies]
-fjell-lib = { git = "https://github.com/fjellgrunn/rust-lib", rev = "7fbb68527eb92a17932a58b4f026c9918487a589" }
+fjell-lib = { git = "https://github.com/fjellgrunn/rust-lib", rev = "a312afbd9ae31ae1521e5e6417519af0c1c408ea" }
 serde_json="1"
 tempfile="3"

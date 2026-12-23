@@ -14,12 +14,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "autocfg"
-version = "1.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
-
-[[package]]
 name = "base64"
 version = "0.23.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -86,15 +80,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "chrono"
-version = "0.4.46"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
-dependencies = [
- "num-traits",
-]
-
-[[package]]
 name = "cmov"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -132,6 +117,12 @@ checksum = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13"
 dependencies = [
  "cmov",
 ]
+
+[[package]]
+name = "deranged"
+version = "0.5.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 
 [[package]]
 name = "digest"
@@ -188,7 +179,7 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 [[package]]
 name = "fjell-core"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-core?rev=933b8392ed0484910da5042ee950748f335bf53f#933b8392ed0484910da5042ee950748f335bf53f"
+source = "git+https://github.com/fjellgrunn/rust-core?rev=a602d1ae9855724473ce6608e3fe611f3bc51943#a602d1ae9855724473ce6608e3fe611f3bc51943"
 dependencies = [
  "fjell-types",
 ]
@@ -196,7 +187,7 @@ dependencies = [
 [[package]]
 name = "fjell-lib"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-lib?rev=7fbb68527eb92a17932a58b4f026c9918487a589#7fbb68527eb92a17932a58b4f026c9918487a589"
+source = "git+https://github.com/fjellgrunn/rust-lib?rev=a312afbd9ae31ae1521e5e6417519af0c1c408ea#a312afbd9ae31ae1521e5e6417519af0c1c408ea"
 dependencies = [
  "fjell-core",
  "fjell-types",
@@ -220,18 +211,18 @@ dependencies = [
 [[package]]
 name = "fjell-types"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-types?rev=8144ad7eb88e73355369874c2d8804a535d7ad74#8144ad7eb88e73355369874c2d8804a535d7ad74"
+source = "git+https://github.com/fjellgrunn/rust-types?rev=30fabcb2547019050ce87bb88fb2a0e5c5b86843#30fabcb2547019050ce87bb88fb2a0e5c5b86843"
 dependencies = [
- "chrono",
  "serde",
  "serde_json",
  "thiserror",
+ "time",
 ]
 
 [[package]]
 name = "fjell-validation"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-validation?rev=7495033607c19c51827d0789d8ab20b521724bf6#7495033607c19c51827d0789d8ab20b521724bf6"
+source = "git+https://github.com/fjellgrunn/rust-validation?rev=3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f#3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f"
 dependencies = [
  "fjell-types",
 ]
@@ -424,13 +415,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "num-traits"
-version = "0.2.19"
+name = "num-conv"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
-dependencies = [
- "autocfg",
-]
+checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
 
 [[package]]
 name = "objc2-core-foundation"
@@ -558,6 +546,12 @@ dependencies = [
  "fallible-iterator 0.2.0",
  "postgres-protocol",
 ]
+
+[[package]]
+name = "powerfmt"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
 
 [[package]]
 name = "proc-macro2"
@@ -808,6 +802,35 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn",
+]
+
+[[package]]
+name = "time"
+version = "0.3.55"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
+dependencies = [
+ "deranged",
+ "num-conv",
+ "powerfmt",
+ "time-core",
+ "time-macros",
+]
+
+[[package]]
+name = "time-core"
+version = "0.1.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
+
+[[package]]
+name = "time-macros"
+version = "0.2.32"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
+dependencies = [
+ "num-conv",
+ "time-core",
 ]
 
 [[package]]
