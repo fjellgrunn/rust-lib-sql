@@ -1,4 +1,10 @@
+[![Fjell SQL · Rust. PostgreSQL and SQLite.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-lib-sql.jpg)](https://getfjell.com/lib-sequelize.html?language=rust)
+
+[Field guide](https://getfjell.com/lib-sequelize.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-sequelize) · [Connections](https://getfjell.com/architecture.html?language=rust#part-lib-sequelize) · [Playbook](https://github.com/fjellgrunn/rust-lib-sql/blob/730a0b8bef386e710f690081aa667719a875a0b2/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell lib-sql for Rust
+
+> Keep a relational source of truth. Try the same local ID under two parents and check containment again after a transaction rolls back.
 
 **Source preview · Rust 1.89+ · Apache-2.0**
 
